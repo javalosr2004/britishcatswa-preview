@@ -1,0 +1,231 @@
+/* British Cats Washington concept.
+   Everything comes from their own photo sets: the white fur throw every kitten sits on,
+   the lavender beside it, the collar each kitten wears, and the sky-blue studio backdrop
+   of their show portraits. Colors: linen and white, lavender, studio blue. */
+
+:root {
+  --linen: #f6f3ee;
+  --white: #ffffff;
+  --ink: #2a2f3a;
+  --muted: #5c6270;
+  --line: #e3ddd4;
+  --lavender: #6a5a9c;
+  --lavender-soft: #ebe6f4;
+  --studio: #c9dcf0;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Mulish", system-ui, -apple-system, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  --max: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--linen); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--lavender); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0 0 .8em; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+.ink { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.concept-banner { margin: 0; padding: .55rem var(--pad); background: var(--ink); color: #f1eee8; font-size: .8rem; text-align: center; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--white); padding: .5rem 1rem; }
+
+.btn {
+  display: inline-block; background: var(--lavender); color: var(--white);
+  font: 700 .95rem/1 var(--sans); padding: .9rem 1.35rem; border-radius: 99px; border: 0;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: #56487f; }
+
+/* ---------- Header: one line of wordmark, one line of links; nothing clips at 360px ---------- */
+.masthead {
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(246, 243, 238, .94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: .75rem var(--pad) .55rem;
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+}
+.wordmark {
+  font-family: var(--serif); font-weight: 600; font-size: 1.15rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.wordmark span { color: var(--lavender); }
+.masthead nav { display: flex; align-items: center; gap: .95rem; font-size: .86rem; font-weight: 600; }
+.masthead nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.masthead nav .nav-cta { color: var(--lavender); }
+
+/* ---------- 1. The white throw ---------- */
+.throw-scene { max-width: var(--max); margin: 0 auto; padding: 2.25rem var(--pad) 3.5rem; }
+.intro { text-align: center; max-width: 36rem; margin: 0 auto 2rem; }
+.place { font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lavender); }
+.throw-scene h1 { font-size: clamp(2.3rem, 8.6vw, 4rem); margin: .25rem 0 .8rem; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+.updated { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; margin: .2rem 0 0; }
+.paw { width: 1rem; height: 1rem; fill: var(--lavender); }
+
+.stage { position: relative; }
+.vase { display: none; }
+.sitters {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem;
+  padding: 0 1rem 1.5rem;
+}
+/* The throw itself: a white, rounded blanket with a soft fur edge, behind the lower half of the kittens */
+.sitters::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: 9rem;
+  background: var(--white); border-radius: 2rem;
+  box-shadow: 0 20px 40px -28px rgba(42, 47, 58, .35);
+}
+.sitter { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sitter img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 60%;
+  border-radius: 999px 999px 1.25rem 1.25rem;
+  border: 5px solid var(--white);
+}
+.sitter.available img { object-position: 50% 100%; }
+.sitter.available { grid-column: 1 / -1; order: -1; margin-bottom: 1.25rem; }
+.sitter.available img { width: 78%; }
+.charm { width: 3.6rem; height: 1.7rem; color: var(--lavender); margin-top: -.6rem; position: relative; }
+.sitter.reserved .charm { color: #9a8fc0; }
+.tag { padding-top: .3rem; }
+.state {
+  display: inline-block; margin: 0 0 .35rem; padding: .2rem .6rem; border-radius: 99px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--lavender-soft); color: #4d3f7a;
+}
+.available .state { background: var(--lavender); color: var(--white); }
+.tag h2 { font-size: 1.8rem; margin-bottom: .3rem; }
+.available .tag h2 { font-size: 2.4rem; }
+.tag p { font-size: .86rem; color: var(--muted); line-height: 1.5; }
+.tag em { color: var(--ink); }
+.tag .btn { margin-top: .3rem; }
+
+.proof { display: grid; gap: 1.1rem; margin-top: 2.25rem; }
+.proof li { display: grid; grid-template-columns: 4.25rem 1fr; gap: 1rem; align-items: center; }
+.proof p { margin: 0; font-size: .88rem; color: var(--muted); }
+.proof a { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.proof .big { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; color: var(--lavender); text-align: center; }
+.stamp { width: 4.25rem; height: 4.25rem; color: var(--lavender); fill: var(--lavender); transform: rotate(-8deg); }
+.stamp text { font: 700 8.6px var(--sans); letter-spacing: .12em; }
+.stamp .ink { stroke-width: 1.4; }
+
+/* ---------- 2. Our cats on the studio blue ---------- */
+.cats { background: var(--studio); }
+.cats-inner { max-width: var(--max); margin: 0 auto; padding: 3.5rem var(--pad); display: grid; gap: 2.25rem; }
+.sire { position: relative; margin: 0; }
+.sire img { border-radius: 1.25rem; border: 6px solid var(--white); }
+.rosette { position: absolute; top: -1.4rem; right: .6rem; width: 3.6rem; transform: rotate(8deg); }
+.rosette .ribbon { fill: var(--lavender); }
+.rosette .petals { fill: var(--white); stroke: var(--lavender); stroke-width: 2; }
+.rosette .center { fill: var(--lavender); }
+.sire figcaption { margin-top: .75rem; font-size: .88rem; color: #33405a; }
+.sire b { display: block; font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+.cats h2 { font-size: clamp(2rem, 6vw, 2.9rem); margin-bottom: .8rem; }
+.cats-words > p { color: #33405a; }
+.roster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.4rem 0; }
+.roster h3 { font: 700 .74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #33405a; margin-bottom: .5rem; }
+.roster li { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.25; padding: .35rem 0; border-bottom: 1px solid rgba(51, 64, 90, .18); }
+.roster li span { display: block; font: 600 .74rem/1.4 var(--sans); color: #45526c; }
+.health { background: rgba(255, 255, 255, .65); border-radius: 1rem; padding: 1rem 1.2rem; margin: 0; color: var(--ink); }
+
+/* ---------- 3. Adoption ---------- */
+.adoption, .families, .contact { max-width: var(--max); margin: 0 auto; padding: 4rem var(--pad); }
+.adoption > h2, .families > h2 { font-size: clamp(2rem, 6vw, 2.9rem); text-align: center; margin-bottom: 2rem; }
+.steps { display: grid; gap: 1rem; counter-reset: s; }
+.steps li { background: var(--white); border-radius: 1.25rem; padding: 1.4rem 1.4rem 1rem; }
+.steps .n {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1.6px solid var(--lavender); color: var(--lavender);
+  font: 600 1.4rem/1 var(--serif); margin-bottom: .7rem;
+}
+.steps h3 { font-size: 1.5rem; margin-bottom: .4rem; }
+.steps p { color: var(--muted); font-size: .95rem; }
+.terms { max-width: 42rem; margin: 2.5rem auto 0; }
+.terms h3 { font: 700 .76rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+.terms details { border-bottom: 1px solid var(--line); }
+.terms summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
+  padding: .95rem 0; font: 600 1.3rem/1.2 var(--serif);
+}
+.terms summary::-webkit-details-marker { display: none; }
+.terms summary::after { content: "+"; font: 400 1.4rem/1 var(--sans); color: var(--lavender); }
+.terms details[open] summary::after { content: "–"; }
+.terms details p { color: var(--muted); padding-bottom: .6rem; }
+.ask { margin-top: 1rem; font-size: .9rem; color: var(--muted); font-style: italic; }
+
+/* ---------- 4. Families ---------- */
+.families { padding-top: 1rem; }
+.families > h2 { margin-bottom: .4rem; }
+.sub { text-align: center; color: var(--muted); margin-bottom: 2rem; }
+.quotes { display: grid; gap: 1rem; }
+blockquote { margin: 0; background: var(--white); border-radius: 1.25rem; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; justify-content: space-between; }
+blockquote p { font: 500 1.25rem/1.35 var(--serif); }
+blockquote footer { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin: 2.5rem 0 1.5rem; }
+.polaroids li { background: var(--white); padding: .55rem .55rem .2rem; box-shadow: 0 12px 26px -18px rgba(42, 47, 58, .45); }
+.polaroids li:nth-child(odd) { transform: rotate(-1.6deg); }
+.polaroids li:nth-child(even) { transform: rotate(1.4deg); }
+.polaroids img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroids li:nth-child(2) img { object-position: 50% 40%; }
+.polaroids li:nth-child(4) img { object-position: 50% 80%; }
+.polaroids p { font: italic 500 1.05rem/1.3 var(--serif); text-align: center; margin: .5rem 0 .4rem; }
+.follow { text-align: center; color: var(--muted); }
+
+/* ---------- 5. Say hello ---------- */
+.contact { display: grid; gap: 2rem; padding-top: 1rem; }
+.contact-intro { text-align: center; }
+.big-sprig { width: 1.6rem; height: 3.6rem; color: var(--lavender); }
+.contact h2 { font-size: clamp(2rem, 6vw, 2.9rem); margin: .3rem 0 .6rem; }
+.contact-intro p { color: var(--muted); }
+.direct a { font-weight: 700; color: var(--ink); }
+.buyer-form { background: var(--white); border-radius: 1.25rem; padding: 1.4rem; display: grid; gap: .9rem; }
+.row { display: grid; gap: .9rem; }
+label { display: grid; gap: .3rem; font-size: .86rem; font-weight: 600; }
+input, select, textarea {
+  font: inherit; font-weight: 400; color: var(--ink); width: 100%;
+  border: 1px solid #d3ccc2; border-radius: .7rem; padding: .7rem .8rem; background: var(--linen);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavender); outline-offset: 1px; }
+.buyer-form .btn { justify-self: start; margin-top: .3rem; }
+.form-status { margin: 0; padding: .8rem 1rem; background: var(--lavender-soft); border-radius: .7rem; }
+
+/* ---------- Footer ---------- */
+.site-foot { background: var(--ink); color: #d8d4cc; text-align: center; padding: 2.5rem var(--pad) 3rem; }
+.site-foot .paw { fill: #b9addf; width: 1.4rem; height: 1.4rem; }
+.site-foot .wordmark { display: block; color: #f4f1ea; margin: .4rem 0 .5rem; white-space: normal; }
+.site-foot .wordmark span { color: #b9addf; }
+.site-foot p { font-size: .9rem; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; margin: 1rem 0; }
+.social a { color: #f4f1ea; font-weight: 700; }
+.small { font-size: .8rem; opacity: .75; }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 720px) {
+
+  /* Three kittens side by side on the throw, Fiona in the middle and a little taller */
+  .sitters { grid-template-columns: 1fr 1.3fr 1fr; gap: 0 2rem; align-items: end; padding: 0 2.5rem 2rem; }
+  .sitter.available { grid-column: auto; order: 0; margin-bottom: 0; }
+  .sitter.available img { width: 100%; }
+  .sitters::before { top: 45%; }
+
+  .proof { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .steps, .quotes { grid-template-columns: repeat(3, 1fr); }
+  .polaroids { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 980px) {
+  .throw-scene { padding-top: 3.25rem; }
+  .masthead { flex-direction: row; justify-content: space-between; padding-block: 1rem; }
+  .masthead nav { gap: 1.5rem; font-size: .92rem; }
+  .masthead nav .nav-cta { color: var(--white); background: var(--lavender); padding: .5rem 1rem; border-radius: 99px; }
+  .vase { display: block; position: absolute; left: -2.6rem; top: calc(45% - 7.6rem); width: 4.4rem; color: var(--lavender); z-index: 1; }
+  .cats-inner { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; padding-block: 4.5rem; }
+  .rosette { width: 4.6rem; right: 1.2rem; top: -1.8rem; }
+  .contact { grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: start; }
+  .contact-intro { padding-top: 1.5rem; }
+  .contact-intro { text-align: left; }
+  .buyer-form { padding: 2rem; }
+}
