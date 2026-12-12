@@ -229,3 +229,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavender); 
   .contact-intro { text-align: left; }
   .buyer-form { padding: 2rem; }
 }
+
+/* Lavender collar and matching social tag */
+.follow a { display:inline-flex; align-items:center; gap:.4em; vertical-align:middle; background:var(--lavender-soft); color:#514080; border-radius:2em; padding:.45em .85em; font-weight:700; }
+@media (prefers-reduced-motion:no-preference) {
+  .charm { transform-origin:50% 20%; }
+  .sitter:is(:hover,:active,:focus-within) .charm { animation:chime .55s ease-out; }
+  @keyframes chime { 25% { transform:rotate(10deg) } 60% { transform:rotate(-6deg) } 85% { transform:rotate(2deg) } }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
